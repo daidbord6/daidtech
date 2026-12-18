@@ -3,38 +3,139 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>daidtech repo</title>
+<title>daidtech</title>
+<link rel="icon" href="CydiaIcon.png">
 <style>
-  :root { --bg:#fff; --fg:#222; --muted:#666; --card:#f4f5f7; --link:#0645ad; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#14181f; --fg:#e8eaed; --muted:#9aa0a6; --card:#1e242d; --link:#8ab4f8; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    color: #4c566c;
+    /* iOS 6 linen */
+    background-color: #d3d6db;
+    background-image:
+      -webkit-repeating-linear-gradient(0deg,   rgba(255,255,255,.28) 0, rgba(255,255,255,.28) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 3px),
+      -webkit-repeating-linear-gradient(90deg,  rgba(0,0,0,.05) 0, rgba(0,0,0,.05) 1px, rgba(255,255,255,0) 1px, rgba(255,255,255,0) 3px);
+    background-image:
+      repeating-linear-gradient(0deg,   rgba(255,255,255,.28) 0, rgba(255,255,255,.28) 1px, rgba(0,0,0,0) 1px, rgba(0,0,0,0) 3px),
+      repeating-linear-gradient(90deg,  rgba(0,0,0,.05) 0, rgba(0,0,0,.05) 1px, rgba(255,255,255,0) 1px, rgba(255,255,255,0) 3px);
   }
-  body { font-family: -apple-system, Helvetica, Arial, sans-serif; background: var(--bg);
-         color: var(--fg); max-width: 640px; margin: 0 auto; padding: 24px 16px; line-height: 1.5; }
-  h1 { margin-bottom: 4px; }
-  p.sub { color: var(--muted); margin-top: 0; }
-  .card { background: var(--card); border-radius: 10px; padding: 14px 16px; margin: 16px 0; }
-  code { word-break: break-all; }
-  a { color: var(--link); }
+
+  /* navigation bar */
+  .nav {
+    height: 44px; line-height: 44px; text-align: center;
+    color: #fff; font-size: 20px; font-weight: bold;
+    text-shadow: 0 -1px 0 rgba(0,0,0,.45);
+    border-bottom: 1px solid #1d2c47;
+    background: #6d84a2;
+    background: -webkit-linear-gradient(top, #b0bfd3 0%, #8ea3be 50%, #6d84a2 50%, #5a7396 100%);
+    background: linear-gradient(to bottom, #b0bfd3 0%, #8ea3be 50%, #6d84a2 50%, #5a7396 100%);
+    -webkit-box-shadow: 0 1px 3px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.5);
+    box-shadow: 0 1px 3px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.5);
+  }
+
+  .wrap { max-width: 480px; margin: 0 auto; padding: 4px 10px 30px; }
+
+  .header {
+    margin: 18px 10px 6px;
+    font-size: 17px; font-weight: bold; color: #4c566c;
+    text-shadow: 0 1px 0 #fff;
+  }
+
+  /* grouped table */
+  .group {
+    background: #fff;
+    border: 1px solid #a8abb0;
+    -webkit-border-radius: 10px; border-radius: 10px;
+    -webkit-box-shadow: 0 1px 0 rgba(255,255,255,.8); box-shadow: 0 1px 0 rgba(255,255,255,.8);
+    overflow: hidden;
+  }
+  .row { padding: 12px 14px; border-top: 1px solid #d9d9d9; color: #000; }
+  .row:first-child { border-top: 0; }
+  .row small { display: block; color: #7f7f7f; font-size: 14px; line-height: 1.35; margin-top: 3px; }
+  .row b { font-size: 17px; }
+
+  .url {
+    font-family: Menlo, Monaco, "Courier New", monospace;
+    font-size: 14px; color: #385487; word-break: break-all;
+    -webkit-user-select: all; user-select: all;
+  }
+
+  /* app row */
+  .app { overflow: hidden; }
+  .app img { float: left; width: 57px; height: 57px; margin-right: 12px;
+             -webkit-border-radius: 12px; border-radius: 12px;
+             -webkit-box-shadow: 0 1px 3px rgba(0,0,0,.4); box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+  .app .txt { overflow: hidden; }
+
+  /* link rows with disclosure chevron */
+  a.link { display: block; position: relative; text-decoration: none; color: #000; }
+  a.link:active { background: #3b8fe7; color: #fff; }
+  a.link:active small { color: #dbe9fb; }
+  a.link:after {
+    content: ""; position: absolute; right: 16px; top: 50%;
+    width: 8px; height: 8px; margin-top: -6px;
+    border-right: 3px solid #b3b3b3; border-top: 3px solid #b3b3b3;
+    -webkit-transform: rotate(45deg); transform: rotate(45deg);
+  }
+
+  /* glossy button */
+  .btn {
+    display: block; text-align: center; text-decoration: none;
+    margin: 12px 0 0; padding: 11px 10px;
+    font-size: 17px; font-weight: bold; color: #fff;
+    text-shadow: 0 -1px 0 rgba(0,0,0,.4);
+    border: 1px solid #1f3f78;
+    -webkit-border-radius: 8px; border-radius: 8px;
+    background: #2b5aa8;
+    background: -webkit-linear-gradient(top, #8fb3e6 0%, #5b8fd6 50%, #2f6bc6 50%, #3b7fd9 100%);
+    background: linear-gradient(to bottom, #8fb3e6 0%, #5b8fd6 50%, #2f6bc6 50%, #3b7fd9 100%);
+    -webkit-box-shadow: 0 1px 0 rgba(255,255,255,.7), inset 0 1px 0 rgba(255,255,255,.55);
+    box-shadow: 0 1px 0 rgba(255,255,255,.7), inset 0 1px 0 rgba(255,255,255,.55);
+  }
+  .btn:active {
+    background: -webkit-linear-gradient(top, #5f87c4 0%, #3d6cb0 50%, #1f55a6 50%, #2a67bd 100%);
+    background: linear-gradient(to bottom, #5f87c4 0%, #3d6cb0 50%, #1f55a6 50%, #2a67bd 100%);
+  }
+
+  .footer {
+    margin: 22px 14px 0; text-align: center; font-size: 13px; line-height: 1.45;
+    color: #4c566c; text-shadow: 0 1px 0 #fff;
+  }
 </style>
 </head>
 <body>
-  <h1>daidtech</h1>
-  <p class="sub">my repo where I can spew random junk, use it or don't.</p>
+  <div class="nav">daidtech</div>
 
-  <div class="card">
-    <strong>Add this repo in Cydia</strong>
-    <p>Sources &gt; Edit &gt; Add, then enter:</p>
-    <p><code>https://daidbord6.github.io/daidtech/</code></p>
-    <p><a href="cydia://url/https://cydia.saurik.com/api/share#?source=https://daidbord6.github.io/daidtech/">Tap here to add it automatically</a> (on the device, in Safari)</p>
-  </div>
+  <div class="wrap">
 
-  <div class="card">
-    <strong>WPFix</strong>
-    <p>Fixes the old iOS 6 Wikipedia app, which stopped loading articles after Wikipedia removed the API it used. Tested on iOS 6. Requires a jailbreak with MobileSubstrate.</p>
-    <p>No Cydia? Download the
-      <a href="debs/com.local.wpfix_0.1_iphoneos-arm.deb">.deb</a>
-      and install it with Filza or <code>dpkg -i</code>.</p>
+    <div class="header">Add this source</div>
+    <div class="group">
+      <div class="row">
+        In Cydia, tap Sources, then Edit, then Add, and enter:
+        <small class="url">https://daidbord6.github.io/daidtech/</small>
+      </div>
+    </div>
+    <a class="btn" href="cydia://url/https://cydia.saurik.com/api/share#?source=https://daidbord6.github.io/daidtech/">Add to Cydia</a>
+
+    <div class="header">Tweaks</div>
+    <div class="group">
+      <div class="row app">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHIAAAByCAYAAACP3YV9AAAkCElEQVR42u19aXAc2X3f773XPd09MwAIgAd4LG/wAHjtcrnWqmxzpZQkSyolUmKuXaXUKkpSctaJSh+U+OvufnS5VCmVE60kO3ZpXYqlZZWkyBXZ8gfZGy0JkiAIECRBEjyWF27M4Jqjj3fkw+vumQEH4AxIgGQJXdULLDjT/fr/f//r9z+aoI5DKUXefvtt9s477/Dobz/96U+3e17wGQBHhRBHhBSbCKGbhRCKEEKwepTTTzHGiFJyiFE2zBjrA9BjWeYvv/SlL92JPvfWW28Zb7/9tiCEqFqvXTOh33//ffb6668LAHjvvffWm3byC5Lzr3DBDzHKmgghkFKCUAICAkCtcm4BkisoKKlAKYVSCkKKGYMZ/dQwfhC4hb974403xufT/LEZqZQibwPkHULke++9t940rT+WUr7JDGM95xyEEKQbGmRTY5NKppLEtm1iWxaRUmFVHufTEqCUwPU85bquKuQLamZ2huTm5qhSCoZhQHA+Til9Nwi877zxxhvjbylF3wbUo6RzUVK/9dZb9J133pFaCn/4h4TRbxmGsalYKKCpqUm0tW0kzS0txLIShBK9u6RSUErWI+y/aewEIRSUEBBCIJWE5/lqKptVo6MjamZmhjnJJDjnw0rIb77xxpd/NJ8XdTEyEutvf/vbja2t677FDOM/FopFNDY28q0vbGUtra2EEgIhBKRSersRfclVFj6KleF/FQBCQAkBYwxSKWQzGXXv/j0xOztrJB0HgvO/zGQmvvmNb3xjdjFVSxZj4rvvvtueTDX+0DTNY67r8vb2dtbW1kYAgHNedoVV1j02a0PFaRgGAGB0dFTduHFD2LZtBEHQXcjPfvnNN9+8sRAzyUJM/N7//N4xuyH1D0LIFstK8I7OA0YqlUIQBFhl3XJLK2CaJvL5PAauXOae5xuM0aw7l/+9P/rPf9RdjZlknmNDCSHy+9///g4zYfdwzptbW9eKPXv3MkopBOcglK5SeyUYKiWYYUBKicHr10UmM8kMw5gKfPfo1772tY8iXj3ESKUUOXnyJL1717XXtMp/Jkq93NzcIjo6OhjnAkpJrIaFKx53ghAKw2AYGBgQU1NZpgg5P52hr23bZrsnTpyQkTfLoi91dnay119/Xfzr3//s92zL/jxjjHd0dBpCSkglAUKgQtFfPVfmBACpJKSUaGlppRMTE5xRtoWw4sZ/95U3ftbZ2clOnjypYomMdO7/ePf7r6eTqR97nhscOfKiaTs2hBCrkvgMSCZjDG7RRV9fb2BZtpkr5P/gv7z5tfcj3pEQdiObNm1qUaBXpFRrd7e3Y8OGNhoEfog+rBLzqWJBBJBSwjQTGBsblTdv3AClZJJAdg4PD2fffvttxfDaa8Y7X/2q+Oznv/AnVsL6vGM7YsfOXSzwfRBCoGQYI66eT+1UYYwuOEdDQyOZzk4JENLgc178k//2X/8Jr71mEECRP//z91oYK14XUrbs29+BlpYWwrlYhdieQYjPMBiy2ay6dnUAjNKsEM7er3/9jawBEKXou19kZqLVNk3R1LSG+UEAArKqUp/Bww8CNDWtIal0WgRB0MpV4YsA+V/k/fffZ8Oj4//PMIxXt2/fIdev38B4EKw6OM+w42OYJsbHx8SdOx9RznnXprb1v2uMjIxsVIocJCCksbGRch5o93dVHJ/Zg/MAjY2NlIAQJeXBkZGRjYYA/RxjrMF2HMmYQbVtXJXGZz8cMYjtOJIL0SCk+JyhhHxVgSCVSitAu7mrjHw+4spUKq3mZmehhHzVkFJ1ECLhODaRUkJKBbrKx2f6kEpBygqedRhSys2UEhimSYQQUNDJ4dXjGZZIAEIIGKZJlGbqZgMUm6VSMI2IkavVNs/DIYSAaZhEKgVQbDZEIBQxCRFCgoTFQKvH8wDbEQghdfFWIJQhoYhUKkbZVxn5/DBSKqntJRQxlNSlefG5ysjnhJOo4JuhlIQKpXFVIp8ziZSad0pJGCpE11cZ+bwyUvPPiBi4ysjnk5HRGdvIVUY+pxJZspEqrhCXatXZeY58nZhfWrVGTKxHIpWqwGPVMiyydCuFpWe4VUXdu3rE/R7rOR6DJhXPW69qDflXt9ca7YAgCOLfS19RT4SFJKxep5TANE2QsE+iPrrqtQQBh5QiXiviTrHSvQghoJTCNEwg/P967xXRREqNjdVGE72W6PkIoUiYBlDD8z7ktUqpIGu0kUqVYs21rS1xW9gTV8cEoEQXQmcyU1DQLWi1EjhaE+ccTY2NsG1r0XVSSsE5RzY7DcaYbg2s415Rxmj9urUAdAljPXs6YqQQAtnstH7WR6yh5Oxo/sU28lGAgFTasHLBAaVw/Hc+jmTSWVY7IKXE3/74J/D8AAnTBKEkZvCC3wnXKYRAEAQ4/juvYs2apkfei3OBH73/U7iui0QioYkb93ouci+l4Hs+kkkHn/nUJx7reWdn53DyJz+HwYxwQ+murUUBgchGRgwUUoIsKJHRZwR834cQAn7gw1F2WA29PHmvIAjgui4CzkEpAVUMiios3HlS0iz5fAGtLWvQ2NhYk7kwDIa1a5sxeOM2GigFYxRELaYFIk0m4Pk+KCUIgiBuwqlXNRNC4AcBXNdDIiFhwgQDgyKk6vMSQiAqvdZQz8rwrPLQKsRiOecI/AB+4OsySW3jYzuwFFs2Xx1GhouEf3NdD0IKGMyAYQBYhLhSSUghIYRAPpfDgY59oFSrILpIz0p03xe2bMbF/iuhKtZSsZAGiFQq5xy+74GQ0nXKaRKp7mrapsxP0rWrQsJ1iyAomRZKFnheQkJ+RTYyDj1krCqqLVoIodUVD+D7fuyEMPZkpLHaJkhYCfiBDyklhCVAJIWC7vqt4jTqzwkO3/cRcI4d27eizHta9N4AsHXrFhgGQ7FYhONos6FodY0TST4PVTilFIlEosJZW+yoxlzTNOB7PgzDADO0rQat3nFKUAaaa9WqJVEKCUkWZqSSSn9GSAR+gB/8zd9CcA7XcyGEwMz0DD796X+BT37i+CMloJpaee9v/jeuXruOhnQDmGHAsixYVgKFfB6WrVsXYulQVRgJQAoBwQXy+QIa0ils2tQW7upHM1IphYZ0GuvXrcW9+w+0nQQBWHUvVikVSj8HFDA3O4vvfu+v4PkePNdDwANIIZHL5fDlL/8BDh08ENNFKYXvfPcvMDoyhmQyCWYYsC0LzGDg4TNIISGpdpqq3Z8QAilKmrRmiYy4HyWeb926jblcDoVCAb7vI5vJgguBT37ieF3qVUoJxhgSiQQ+PNWFDRs2IGGaSCZTSDek0dLcrHdfhCtKCVlNIkMHhwuOfC6HPe2HYBiGLl2poXYl2lC7d+3A9cGb4AHXjCTVpUfJEECRWi8GnOPa9UHk8nkUCwV4no+iWwQhBOvWratQ4Q+GhvGLX/wSlDLYtg3LtpBMJtGQTqO5uTk0Eyr2fmuSyFoAAa22VBzzMMbQ0NAAwzBg2zY8z4VtWbj/4AFGR8fQ1rahZicoItJv//bH8X9+/n/hOA6cZFL/dBwwwwh1FSk9mCRV1SoXHEEQIOAce9p3l8kqqUm1A8Du3btgsF/B9Tyt2ghBNUxCRbMSwrjTMEw0NDbCNE04tg0/CJDJZHDoYCc2hvSIjt7ePoAQrF+/DoZpwrIs2LYNx3FAGQtvpkKay4UlsgIQiLFWfS6oWsPAn1Kqd3oioWt7QttGKcPsyCgu9l9CW9uGWNJqIaBSCps3bcTu3bvwYGgYtm0jkUggYZowDCNmdrShqhFVSgkpBAqFIlLpVGwfa1Xx0TrWrW3BhvXrMDYxGYYhooLRlTSJgAtNk0Qiob1IAJQxGMzAsZePxponWkvfxUtIpVKwbRtmIhGaEQumacKMn5eEz1XdxOvGnlLYSMu9VrnAWe5R6t2nbZjjOEglk0inUvpnOoW+i5fqImC5Wjv60hEwxuA4jmZm+HAlRlam3MpP7YxJFAoFbHthCxzHqRuoiJCf3e27UCgUYwdPCLEoTSilMCPJcmwkk0kkEgm0tLbgyOGDFc5cJpPFnbv30dzcDCeZRDqdjplqWRZYyEhVhqMuyJcyr5VW2MgamEkpBWMs3oGWbcN2HCQsC01NTbh9+w5mZmbiHV7PcejQAaSSSTDGYJZJY3StxZjIOQfnATzfx7697RU2qV6IcN/edlBK4HkeOOdVGVlOk8jcGIYRM1QqhR07tsdmJlrLlStXUSwWkU6nYdt2zEDLsrS3ylgs/YsxUYYNyBH/aOy11nCWS49WJ5rgpmkikUggmUxiLpfDlYFrdREykritL2xBW9sGBAGPGViu0hZbmxACxaILx7bQvntnVXX46HXoz2/a2Ia1rS0oFAo10SS6T0QXSil4wNHZsS/ehCT0uPv6L8FKWNp0JBLxhmWM1bRpq0qllDpKiZyFmr5YgVnSeDdGUsSYgd6+/iXBcYZhoL19N1zXjR+kloeKJCafL2Dzpk1oampaMuIU2fbdu3eiUCgsql7nMzTavJwLmIaBzo69FZskl8tj8MZNpNKpmGblDHyU+aguldoc0Nm5uXBmDtEOjygBsY86lYrmw2jknhCCVCqJq9cGUSy6sa6v5+jcv1d7oAGHEBLiEevhQoBzrVpd130MtVp57N+3F1Iq+H4AzsUj16E3lP5MsVjE2rWt2LJ5cxnSA1y7Pohsdhq2bcfZjqiftVaalxIcKuZZPl+AMTs7B9f10LpuCk1NjTAMplWtUjXP0lHQniShFLZtY3R0FNcHb+DI4YN1hyE7dmxHU1MjCm4RaYOVhRpqQQkSgsPzPJimgX379ixJrc5fx/btL2DNmkYUi4U4I7JYSiNGv6RAvpDH0ZcO6WlWUsZe54XeiyAEMSAejX3QDkvNEBgoIZBSYGZ2DpOTGXieBxqnTzJTGBoaQSYzhYDzGDssifHCOwSReIceLRRw4ULfEtSagm1b2LljG/K5vEZqQuIsLgVarba1bcCG9esqNo8Qom7plFLCSljYtXM78vk8pNRoi1iEDiLEeAPfh5ISnfv3VWwO3/cxMHAVSSepbWkcG9cifaX4XgqBmdlZDA2PYGJiMh5gReOwgmqGTk1NY3h4FNnsNHzPj4VBX3AhO6FitIEQAifp4NLlK+Cc1xWGRDu+s2MfgiDQHiMPIasFQw7978ViAfv2tsfOghA6/vvF3/8SN2/eWpK67ezYj4BzBAGP77OwvRKhw1XEmjVN2LFjW4VavXnzNkbHJmA7dojUkDirtND1dEJcUzYIOGZm5zA8MoaJiQx8P6iwq7Qk3ioGpDnnmqGjY5iczKLgulAhQlJeTRDBevFkmDAZ6jhJDI2M4vZHHz2E9NeCruxp3410OoWi62ppVLLqKSK1GvgglKKzY18JwAqv9ZOf/hzd5y8saR3tu3ehIZ2GW74OWWUtUmiMVErk8gXs2rlDhyBl9+vp7dONN4ah1SoJZz1AzbtWRFPNbN/3MTU1jZHRMUxOZuBHQzrijalPWhoeEXlLpSBXKYXZuTmMjY1jfHwCc7kcuBBhuBWhKTJ0fMJbEwrTNMADjp4LFyt2Za3oSmNjA7Zt3aLVmpAlEHn+rhWamYVCAevWtuKFLVti1INSiqmpaVy7NogLvX112c1oHekQIcrlczEgL6pqhvJYluNAZ0d8LcYohJDo778MJ3Zy5sWJokx9hgnjQqGAyckMRkbHMDU9rZMGlMxD2lTsLNHKP1aiCREAAADFootMJouxsQlMTU2j6HqlG5cZ7Mgbsx0bfX394TVqdzwi9Xegs0MH5IJDSG0ny0vko8yDFAKFfAF79+yGYbCKcKDnQi9cz8Xg4E3MzMzW5UVHn+vs3A/f97XEiVDdla9DSi2tQsItFtHQkMae9l0V17p37x7uPxiCk3TCIqFSIiKiIRTg+z5mZmYxNj6O8YlJzOXyMQ8iIVuIXwsycj5Do53EOcfMzBzGJyYxMTGJmZk5+L6vFW9ZnUnScXDn7j08GBqqC+WJvt+xfy9sy4LneloSYqenEpILggBSyQopiK7RdeYcUqkUslNTuBhCh/Wq1459e+DYtl6HqLaOcC1SIpfPY+f2rWhoSFfE2xd6L8L1PBiGqf0IkDi1FgQB5uZymJjMYHxcC4kX+iaUkofi6QUZWTH5TC3uyZWwRW2uXdfDzMwMJiYymJzMIjeXBxcClFJYloVi0UXvhf7YI60LvF63Fls2bw69RhnnQiMJiIhaLLpoXrMGu3ftqEBX8vkCrgxcRWNDIxhlOHuue0nqtbW1FVtf2IJclXVoZCVyuDh8z483lCzTZhd6L8JOWGBMl5BEXnYmM4WJ8Umt4YrFMOVWAgcW3XQVVXoK9OEMR/Wz2mciKVVKwfd9zM7NYWpqGjOzsygWPVBKcf5CbwX8VZ963acdnvnIShkhc/k82nfthG3bFZvtysBVZCazSCaTSDekcenyAFzXW7J6dYsuhHgYdxUhY13XheM46Ni/N0ZtCSEYHR3H7dt3kAg39szsHDKZLKamZ1AsFnWt1Dy7uRjNq/ElDD8qnZ2lnuW7nQcchWIBUin09fVjYmKyPvUa/jx4oAOmYcQFX+VqLXYuggCHDnY+RPxz3T0glMJMmEin0xgbn8DVa9frCkMi4T3Q2QEzYcDz/LJNJSp+LxQK2LZ1C9auba2gyfmeCxgZHYPrecgXivA8P5bWasyr/3yEs/M4DKWMglEGy7KQnZpGTyiVNdunUCVt2bIZbW0bYvUqhIiLq4QQKLouGhrSFWgOYwy+H6D/0mWkUikwZsS1NOe6e+r0ojWEtnnTRmzeuFGD6HElRcnkcC6Qy+XR2bG/lHsMQfLTXWfDskZaFRh/UiclZYPrngQT4zguzAIYhoGuM/XZp/JEbGfHXhRdt5SykTrkkEoin89jZwjpla/hxs1bGB4e1fUwjIFShmQyib6+fnAuwFg9uVIJSgk6O/ahUCgiCDg810M+X8DM7BympmcwMTEJz/dxoHN/2fMTTE1NYeDqdaRSyYrq8ScqOEqBKAUah5RPWCqjSrJkKolLl69gdm5uSSD6oYMHNOFyeXiuC8/3ITgHD7RzcejQgdiZKqmzHgghdJooTBGlUik8GBquG6SIjoMHO5AvFJDNavs2MzuLfC4Hz/OQy+ewbdsL2Lp1S1mQDvT29SOTycK27Lg1oVafpOYzvNuyqNYSXAfYto3x8UlcvHi5LgJGHt+unTvQtKYRE5MZTM/MYmpqGtmpaUxMZiCkwIEQzYlAACklTnd1h1kIFwXXRdF1EQQc0zMz6Dpzbkm50p07dmDD+rXIFwolRyT8jFv08OLhg3EdTSn86dbV8ZTG+cgnLZFlcSSeYBNOpadAQrsAAnSdObsk9WpZCRw+eADFoi7cVWFtTj6fx7atL6CtbX2Fs3Xnzj3cvHUbCSsBLkqIUASPnTnbHdce1XoIIZFImDh08ACKhSIAFXuvnAcwTAMvH30x3sKUUhQKRVzsv4RkMlnx3E+uV6ZUDK0ntJRjrQpPVipjcCCJ3t5+nW5ZwkTml4++qBO2gusyeaXgeR6OvnQkzMmVwo6z57pRLBSRSCTAKAUNbSShFOlUGjdv3sb9Bw9C6anPez328othnwiPO6GKBRebNrbFcWxE4MtXBjAyOgbbtqt2Vz0+nedhrSDljJRP2E5q4NdxHDwYGsbA1euxA1EPunKgcz/WtrbALbpQUsIPfCQSZsjIEggAAGfOnq9swiGl0zRNzOXyOHfu/JLW0dGxD+taW+G6XtwtXCgWcPhQJ0zThJQijp1Od52FFDJsOyAP9Xw+/ilLjCTqycWRVb3X0MAzg4Fzjq6us3XGcVra0ukUOvbvRT5fgIIGlF/YsrnUEhB+dmR0FNeuDyKZSsbhQzkjCSVImGbsRddTKimlRCqZREfHXuTzGgMNwrcRRSWPSgGMMgRBgJ4LfXAcJ07tYRk81mWNIyskMsQUSSiV585fgBCipnrX+QH+sZdf0mX4UqJQKOLI4YNgjMXTnwDg/PlezMzOwookkpSaWSkhgAKSqSQGrl7DxGR9IEW8jmMvadUqBNxiEevXrUVHWW0OAAzeuIl79+5rkDzWzctD55pB88eWzBDtd5IOPrpzF7dvf7Qk7/XI4YNoamxAsVAEpRTHXn6pdPmQYae7zsJgRiiJFPNUA0iIAWenptDT07e0dRw6iDVNjfB8HUse6NyPpONUXKfrTDc839droRGMuXwe68OJ5SfMxBIeq9u6i4Uius52161elVJYu7YVe/bsRiaTwca2DdgfojkRkaenp3Hp8kBJrVZpiNIlFhp1On26Pi86WkdLSzP2tO9Gbi4HKQVeOfZSKUsfxsnnzp2HbVl6/4Asa9jxEGi+nEckNZZl4Uyd9qlcaj72ysuYnpnB4UOdcQY+ThX19WNyMgPLsqIbhj2WCHtW4hYSJFNJ9PVfwtxcri6QIlrHK68cRS6XR3PzGhwOK8kjZt+9ex83bt2Gk0xWVCos90GlBPQpn/hZIpAuTUimkrg+eANDQyPhULxapZLGYUgy6cQxW3mR1anTZ+LOqVJWJqzxi19vqTlp2zbGxsdxsf/SktTrbx07CkKB9t070bxmTcVGOHuuG7lcPuwfRYWTsxw0jvhXmY9cNonUhE2YCczMzuFcd+j+10zAsAJ800Z8/GO/hb172ivCjkKxiN7efiSd5OLqMvKiKYNSIfPrfA6lFDZubMP2rVtx+NDBhxp0Tp85h0TCjE3K8h+Rap33xpflgevKR6AYOBWGIZTUl6OklOLN//QfsHZta0UW4/LlAQyPjMQVatFlH15LWQVD0sH5nl54nl+XFx2BCJ/77Kdw5EilWh0fn8DVq9eRTKaqojlPnL5lJ1UgTxw0XwgcUFAxiJ7NTtU16Dciyr69e8oGLujvnj59FoKHYQ0lcUtaNWZGdtJxHNx/MISrV6/VpV6jzMnv/5svon337op/6z5/AdmpKViJxEO9cMtGX+0BLG/4UQ4uhxEdLMtCZjJbd45yfjyniaqBhnPdPXHPP13ASyxvmwN03jLweawd6sU/HceBYbCKTXbq9BkwZmi1uoBmeC7jyIcmdRASOyMfhvapXq9ufj3L9cGb+Oju3ZiRWCRVVHkNAsexcfZsN0SNTbnVNlSk8mdn50KQ3FkRtbp48dVyu8hl6Epv70UUCoUl5SjLCXm66yw819OFv4TWNLYuIrKTdHDr9ke4fav+HOX8DdXbdxFjYxOwrRJIvjLzGTX/DACQACQkiFzG25U14tu2jeGRUVzsv4xXP/YKpFR1j3mJNkDXmbOw7Cj4LuHGizElKtg3DROFQhGnz5xFe/uuJW2oiKEfnjoTj1pbKP588iyUkOXFVyv5jghCtfsvhMSHp7qWlAeNkrd3797H4OAtnfNTdajpEEAHIUhYCZyOvOg6XwQeqVXX9XC+5wKSTlJn6+ep92UWRv06QlX+sskV4GZ5AXP3+QsIggCmaS5JrXadPYdcLoeGhnRFhmExApYD+oBCKpnCtWuDGBoaxubNm2oe5xLVrjJCcGVgAA8eDGFNOFqlzMtZVoquuLOjKsoQSOz13blzD9eu36hb/USSc+r0GZgJMwbFa3H1K9U8QSJhYnpmBmfrzFGWB7IfnjoDP+AhYB+iq1FosKLOzkrcrFyFEgLDYPA8D6dOd9WlgiJYbnx8AleuXEUyqdVZSa3WWcEQ9nRGar4eL1qn0QTOnOuG49hhw2/Z2+FXTECWKbG8WBK0BA4QWLaFrq5zFc1CtQLX57p7kM1OwUpYFTOSa3mW0hBE/WsymUL/JQ1S1OpFR+u4cfM2bt/6qAQPVqxlZWiqE8tY+XdhlWCyJAZv3MKdO3fjLHyt3/31h6dBGY0z/+WFSHWsBCCAbSUwMTGJ8z21gxRx+HP6DApFF4ZpPGSnVy74AAw9WgkVve7LzcDoMA0TmVwGp8+cw44d22uaqxoF3719/bFarZCDmvrxSYXToxtPCX794Wl8+lOfrGvmwamuMxqSi9YRd7Fh2UVEqTD1oeTK5COreZI0zJybCTO2T49Sr5GkXOi9iNGxcR18A4tOOV54H5fAfK1eHfRc6KsJpIjCn/sPhnDtWnmN0NN78WZZpfnKeVilHKVCMpnClStXMTY2/ugamlitnoobaEl4naViwNFP27YxNDyMvhpylNH3z5w5h5mZWSTKwie13CD5fPuIZao0r7UEJDqsRALZ7BTOnjsfjtgOwrk5808OFVaPd5+/gKTj6JdBUCwZnC5X+VEh169/3VXq9hKi6lqipPmvP+zSmZh5dasrTVM901yVanZW+tDYqH5f8IenuvAvv/C5R4LXA1ev4e69+2he0xznVaKwcElDBCMmKA1SnD3XXTENeYHAI64kT6VS8dCoFUFzFgAEjPLiqxVnpL4zUuk0zl/oxXe++xfxQFmoyrgTCmAGw8X+yzCY8dDrI5a6/vLv2Y6N4eER/Omf/Xc0NjZAComywp+YWYwxDA0PI58vIN2QLvNUV5aO5cVX5NjHflcRQtDSum5FjXX5cHfBOTzPRSabDUeXidBGqVhyKaMwmIF0QxqNjY1gzNCzTcNpio8zFD+a9RrwADwIkMlMwfNdPclDypiR0VxaxhicpIPm5mY9NN809VsJCF1xGmYzE6FqfQoeVuWsUwJJKcxEAhvWbwgnZIgYDSKhRNLQjkVNo5TSx47ZyqsGSkySWLeuNR7woKREuTzSsJ+EhR1WJc3wdDzWUhxZxQFZaTtJqQIUg4AAVRRgKA0sJKX5PfqzTDfmkCejWmNqEP0KJ8UYpJAgVNeKqlCtR5ykcRsC01I4L2RacdUankZU//A031Knsw0sJKaMmahQORoNZfNQyz3VJ7Gr9eUpKC2BBHFmqGwdMTPDt+SQsrk5T0OzRXGjAQKinpKzU+72aE3JoBStmv4pH24bMTUC0J8IM1WkXgkUYSAL9DFGqr68OSjSHCtNQxVtMgJiSKGGCCWbhRDKMIynKJkktlVqgRGjC71/YznXgae2jkfDnUIIpRSIkmrIUEQNQWGzEFwxxsjTlUzUDHWtxDqflXUsdAjBlVKKKKKGDCg1AEpeCQJfmaa1+kbX5+YgCAJfha92HaAE6IJ+iSVZlndB1olQ1D8K5umu5amEHKUXjxJoM9RlBFT8gnI6pxRvkJIrQih5HqTyWVnj01qHlFzxgFMp5Zw05C+MS9u2jRy+de+SUvJVz/OkbTtsVb0+40qVEHieJ5WSFFCXLm3bNsIwMKA2bHiBEEr/lRBcWbZDVxn57B/53KwunpN4Z+xX/9hjACCWKX7mcfWnUqoWz3NVImGRVWY+y9LoKs4DCpCMZcqfASDs+PHjxunTp/PrN2xKUma8JnggLGtVKp9lbzWfmxUghCkh/qz3QvffHz9+3IjQXnJ0z9EWL8muQKm1qXQDNDPlKt2eKWmk8LyizOfmAEImrYLo7BnsyQJQFIA6ceIE6RnsmYRSX2eU0fzcnBDhDJlVyXx2PGPBOfJzc4JRRqHU13sGeyZPnDhBUP6O2xMnTrCTJ0+KzoNH/4oZ5lehFG9c02ysMvPZsIsAMDs9xUGIIXjw11cu9fz7iGdAZRKN4MQJeuj6dVvA/mdC1MuGYYh0QxMrZaLJKlVXVhYRtcvn5mYE55wpRc4zuK/1793r4uTJOPtenkxTb3V0qP7+/nwA93Wp1JTv+2xudkZEnb5Po6joN/mMaD43OyN832dSqakA7uv9/f35tzo6KmrLHxaxEycYTp4UnZ1HjknG/oEotBBCebqh0WCMrarZFVSnQgjk5ma5UtJQBFkqxO9dudLXHfGo0petfjAAYv/+I+0w6A8ppcekEDyZTLOEZZNVu7n89tD3XFUo5ARlzJBSdoPLL1+92ncj4k01hlVXzidOsMkPfjW5pjH1Y2Za6yihL3ueR4LA54QQwhgj0T5YZeqTYF70Qhdf5fM54XkuY4xRBfWXQXH23w4ODozgxAmGgQFRPbpc9HiLAu9IANjX+eIfEpBvEUo2CSFhGEwkLJuYpkkIoaR80tTqUVtgH9XiKiVVEATK91zFuWCMUSiphhXUN69d6f3RfF4sgZHxZwgAuXPnofWmw/4YCm9SStZHksiYIRljihkGoZQSStlKTUJ4HsUPUgolpVSCcyWEIEJwGkmmlGocBO8GRfGd27f7x0OH9JFNc7XHE2UGdufOQ+sNh36BKHxFKXmIENqkZVEtoaHmNzWwKNFKKTlDCO1XBD/gRfl3IQNRzal5fEaGnz9+/Dj74IMPePSHvXsPbwfDZ0DIUUh5REFtAshmoGyMx+oRYzRh2fwQARkGpX1QqgcCv7x+/eKd6FPHjx83PvjgA1GPnfr/iILEzFero6oAAAAASUVORK5CYII=" alt="">
+        <div class="txt">
+          <b>WPFix</b>
+          <small>Brings the old iOS 6 Wikipedia app back to life. Wikipedia removed the API it relied on, so articles stopped loading. WPFix translates the new API on the fly.</small>
+        </div>
+      </div>
+      <div class="row"><small style="margin-top:0">Tested on iOS 6 and iOS 8. Needs a jailbreak with MobileSubstrate.</small></div>
+      <a class="row link" href="debs/com.local.wpfix_0.1_iphoneos-arm.deb">
+        Download .deb
+        <small>Install it with Filza or dpkg if you don't use Cydia.</small>
+      </a>
+    </div>
+
+    <div class="footer">daidtech &mdash; tweaks for old iOS devices.</div>
   </div>
 </body>
 </html>
