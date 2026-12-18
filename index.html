@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>daidtech repo</title>
+<style>
+  :root { --bg:#fff; --fg:#222; --muted:#666; --card:#f4f5f7; --link:#0645ad; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14181f; --fg:#e8eaed; --muted:#9aa0a6; --card:#1e242d; --link:#8ab4f8; }
+  }
+  body { font-family: -apple-system, Helvetica, Arial, sans-serif; background: var(--bg);
+         color: var(--fg); max-width: 640px; margin: 0 auto; padding: 24px 16px; line-height: 1.5; }
+  h1 { margin-bottom: 4px; }
+  p.sub { color: var(--muted); margin-top: 0; }
+  .card { background: var(--card); border-radius: 10px; padding: 14px 16px; margin: 16px 0; }
+  code { word-break: break-all; }
+  a { color: var(--link); }
+</style>
+</head>
+<body>
+  <h1>daidtech</h1>
+  <p class="sub">my repo where I can spew random junk, use it or don't.</p>
+
+  <div class="card">
+    <strong>Add this repo in Cydia</strong>
+    <p>Sources &gt; Edit &gt; Add, then enter:</p>
+    <p><code>https://daidbord6.github.io/daidtech/</code></p>
+    <p><a href="cydia://url/https://cydia.saurik.com/api/share#?source=https://daidbord6.github.io/daidtech/">Tap here to add it automatically</a> (on the device, in Safari)</p>
+  </div>
+
+  <div class="card">
+    <strong>WPFix</strong>
+    <p>Fixes the old iOS 6 Wikipedia app, which stopped loading articles after Wikipedia removed the API it used. Tested on iOS 6. Requires a jailbreak with MobileSubstrate.</p>
+    <p>No Cydia? Download the
+      <a href="debs/com.local.wpfix_0.1_iphoneos-arm.deb">.deb</a>
+      and install it with Filza or <code>dpkg -i</code>.</p>
+  </div>
+</body>
+</html>
