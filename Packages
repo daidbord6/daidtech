@@ -1,0 +1,16 @@
+Package: com.local.wpfix
+Version: 0.1
+Architecture: iphoneos-arm
+Maintainer: you
+Installed-Size: 56
+Depends: mobilesubstrate
+Filename: debs/com.local.wpfix_0.1_iphoneos-arm.deb
+Size: 10054
+MD5sum: aed7741b922d476b47d8da5dcf397e79
+SHA1: d846fabd7cc0d55cc8a9e2bb566ec50c42ba4d03
+SHA256: 3a79365caf0e175be292f416ff9c4be0c4ffdc9bcdb671b1ed2d90a0b6e1649c
+Section: Tweaks
+Description: Fixes the iOS 6 Wikipedia app (mobileview -> parse, stylesheet stub)
+Author: you
+Name: WPFix
+
